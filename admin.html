@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ticket admin</title>
+<meta name="robots" content="noindex"><meta name="description" content="Buy tickets for the Kitagata Secondary School OBs &amp; OGs Meet &amp; Greet Party, Saturday 27 December at Kitagata Country Resort Ground.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f3ea;--card:#fff;--ink:#101a3a;--mute:#56608a;--navy:#0d1b4c;--gold:#c9961a;--goldsoft:#f4e3b0;--line:#dcd6c3;--on-navy:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1233;--card:#121d4a;--ink:#f3efe0;--mute:#a9b2dc;--navy:#050a22;--gold:#e8b53a;--goldsoft:#3b3317;--line:#26336b}}
+:root[data-theme="dark"]{--bg:#0a1233;--card:#121d4a;--ink:#f3efe0;--mute:#a9b2dc;--navy:#050a22;--gold:#e8b53a;--goldsoft:#3b3317;--line:#26336b}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.1;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.hero{background:var(--navy);color:var(--on-navy);padding:34px 0 40px;border-bottom:5px solid var(--gold)}
+.hero p.school{margin:0 0 6px;color:var(--gold);font-weight:600}
+.hero h1{font-size:clamp(34px,9vw,60px);font-style:italic}
+.hero h1 span{color:var(--gold)}
+.hero .tag{margin:12px 0 0;opacity:.85;font-style:italic;font-family:Georgia,serif}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.fact{border-left:3px solid var(--gold);padding:2px 0 2px 12px}
+.fact b{display:block;font-size:19px}
+.fact small{opacity:.8}
+section{padding:30px 0 6px}
+h2{font-size:26px;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 16px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.acts li{background:var(--goldsoft);border-radius:99px;padding:6px 14px;font-weight:600}
+.ticket{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.ticket.vip{border-left-color:var(--navy);background:linear-gradient(90deg,var(--goldsoft),var(--card) 60%)}
+.ticket h3{font-size:20px}
+.price{font-family:Georgia,serif;font-size:26px;font-weight:700}
+.ticket p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.qty output{min-width:26px;text-align:center;font-weight:700;font-size:18px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:12px 4px;font-size:18px}
+.total b{font-family:Georgia,serif;font-size:28px}
+form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+label{display:block;font-weight:600;margin:0 0 12px}
+input,select{width:100%;margin-top:4px;padding:12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}.ticket{grid-template-columns:1fr}}
+.btn{display:inline-block;width:100%;text-align:center;background:var(--gold);color:#101a3a;border:0;border-radius:8px;padding:14px;font:700 17px inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;border:2px solid var(--gold);color:var(--ink);margin-top:10px}
+.err{color:#c0392b;font-weight:600;min-height:1.4em;margin:6px 0}
+#done{display:none;padding-bottom:20px}
+.stub{background:var(--navy);color:var(--on-navy);border-radius:12px;overflow:hidden;border:2px solid var(--gold)}
+.stub .top{padding:18px;border-bottom:2px dashed var(--gold)}
+.stub .top small{color:var(--gold);font-weight:600}
+.stub h3{font-size:22px;margin:2px 0 6px}
+.stub .code{font:700 28px ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;color:var(--gold)}
+.stub .bot{padding:14px 18px;display:grid;gap:4px;font-size:15px}
+.pay{background:var(--goldsoft);border-radius:10px;padding:14px 16px;margin:16px 0}
+.pay ol{margin:6px 0 0;padding-left:20px}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.nums button{flex:1;min-width:150px;padding:10px;border:2px solid var(--gold);background:var(--card);color:var(--ink);border-radius:8px;font:700 17px inherit;font-family:inherit;cursor:pointer}
+footer{text-align:center;color:var(--mute);padding:30px 18px 40px;font-family:Georgia,serif;font-style:italic}
+#s-status{font-weight:700;color:var(--gold)}
+.req{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;background:var(--card)}
+.req .btn{margin-top:6px;padding:8px}
+
+.stub.approved{box-shadow:0 0 0 3px var(--gold)}
+.stub.rejected{opacity:.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{padding:8px 14px;border:2px solid var(--gold);border-radius:99px;background:transparent;color:var(--ink);font:600 15px inherit;font-family:inherit;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#101a3a}
+.req .acts2{display:flex;gap:8px;margin-top:8px}
+.req .acts2 .btn{margin:0;padding:10px}
+.req small{color:var(--mute)}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}
+.stat div{background:var(--goldsoft);border-radius:8px;padding:8px 14px}
+.stat b{font-family:Georgia,serif;font-size:20px;display:block}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><p class="school">Kitagata OBs & OGs Meet & Greet</p><h1>Ticket <span>admin</span></h1></div></header>
+<main class="wrap">
+<section id="login"><h2>Sign in</h2><form id="lf" novalidate>
+<label>Email<input id="em" type="email" autocomplete="username"></label>
+<label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+<div class="err" id="lerr" role="alert"></div>
+<button class="btn" type="submit">Sign in</button></form></section>
+<section id="panel" style="display:none">
+<div class="stat"><div><b id="n-pend">0</b>Pending</div><div><b id="n-app">0</b>Approved</div><div><b id="n-in">0</b>Checked in</div><div><b id="n-money">0</b>Approved total</div></div>
+<div class="tabs" id="tabs"></div>
+<label>Search by code, name or phone<input id="q" autocomplete="off"></label>
+<div class="err" id="perr" role="alert"></div>
+<div id="list"></div>
+<button class="btn alt" type="button" id="out">Sign out</button></section>
+</main>
+<script>
+(function(){
+var URL_="https://svibsttkzjvxtckvtold.supabase.co",KEY="sb_publishable_5rxAiTOBE9CYTyd3bQVpLw_6hMci6Mg";
+function $(i){return document.getElementById(i)}
+function fmt(n){return "UGX "+Number(n).toLocaleString("en-US")}
+function jfetch(path,opt){opt=opt||{};opt.headers=Object.assign({"apikey":KEY,"Content-Type":"application/json"},opt.headers||{});
+return fetch(URL_+path,opt).then(function(r){if(r.status===204)return null;return r.json().catch(function(){return null}).then(function(j){if(!r.ok){var e=new Error((j&&(j.message||j.msg||j.error_description))||"Something went wrong. Try again.");e.status=r.status;throw e}return j})})}
+
+var token=null,rows=[],tab="pending",timer=null;
+function auth(){return {"Authorization":"Bearer "+token}}
+function el(t,txt,c){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e}
+function items(r){var it=[];if(r.early_qty)it.push(r.early_qty+" × Early Bird");if(r.ordinary_qty)it.push(r.ordinary_qty+" × Ordinary");if(r.vip_qty)it.push(r.vip_qty+" × VIP");return it.join(", ")}
+function out(msg){token=null;clearInterval(timer);try{sessionStorage.removeItem("kss-tok")}catch(x){}$("panel").style.display="none";$("login").style.display="block";$("lerr").textContent=msg||""}
+function enter(){$("login").style.display="none";$("panel").style.display="block";load();clearInterval(timer);timer=setInterval(load,30000)}
+$("lf").onsubmit=function(e){e.preventDefault();$("lerr").textContent="";
+jfetch("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("em").value.trim(),password:$("pw").value})})
+.then(function(j){token=j.access_token;try{sessionStorage.setItem("kss-tok",token)}catch(x){}$("pw").value="";enter()})
+.catch(function(er){$("lerr").textContent=er.status===400?"Wrong email or password.":er.message})};
+$("out").onclick=function(){out("")};
+function load(){jfetch("/rest/v1/ticket_orders?select=*&order=created_at.desc",{headers:auth()}).then(function(r){rows=r||[];$("perr").textContent=rows.length?"":"No orders yet. If you expect some, check that this email is in the admin list.";draw()}).catch(function(er){if(er.status===401)out("Session ended. Sign in again.");else $("perr").textContent=er.message})}
+function patch(code,body){return jfetch("/rest/v1/ticket_orders?code=eq."+encodeURIComponent(code),{method:"PATCH",headers:Object.assign({"Prefer":"return=minimal"},auth()),body:JSON.stringify(body)}).then(load).catch(function(er){$("perr").textContent=er.message})}
+function draw(){
+var c={pending:0,approved:0,rejected:0},money=0,inn=0;rows.forEach(function(r){c[r.status]++;if(r.status==="approved")money+=r.total_amount;if(r.checked_in_at)inn++});
+$("n-pend").textContent=c.pending;$("n-app").textContent=c.approved;$("n-in").textContent=inn;$("n-money").textContent=fmt(money);
+var T=$("tabs");T.textContent="";[["pending","Pending"],["approved","Approved"],["rejected","Rejected"],["all","All"]].forEach(function(t){var b=el("button",t[1]+(t[0]!=="all"?" ("+c[t[0]]+")":""),tab===t[0]?"on":"");b.type="button";b.onclick=function(){tab=t[0];draw()};T.appendChild(b)});
+var q=$("q").value.trim().toLowerCase(),L=$("list");L.textContent="";
+rows.filter(function(r){return(tab==="all"||r.status===tab)&&(!q||(r.code+" "+r.name+" "+r.phone).toLowerCase().indexOf(q)>-1)}).forEach(function(r){
+var b=el("div",null,"req");
+b.appendChild(el("b",r.code+" · "+r.name+" · "+r.status+(r.checked_in_at?" · checked in":"")));
+b.appendChild(el("div",items(r)+" · "+fmt(r.total_amount)));
+b.appendChild(el("div","Transaction ID: "+r.transaction_id));
+b.appendChild(el("small",r.phone+(r.email?" · "+r.email:"")+(r.grad_year?" · Class of "+r.grad_year:"")+" · "+new Date(r.created_at).toLocaleString()));
+var a=el("div",null,"acts2");
+if(r.status!=="approved"){var ap=el("button","Approve","btn");ap.type="button";ap.onclick=function(){ap.disabled=true;patch(r.code,{status:"approved"})};a.appendChild(ap)}
+if(r.status==="pending"){var rj=el("button","Reject","btn alt");rj.type="button";rj.onclick=function(){rj.disabled=true;patch(r.code,{status:"rejected"})};a.appendChild(rj)}
+if(r.status==="approved"){var ci=el("button",r.checked_in_at?"Undo check-in":"Check in at gate","btn alt");ci.type="button";ci.onclick=function(){ci.disabled=true;patch(r.code,{checked_in_at:r.checked_in_at?null:new Date().toISOString()})};a.appendChild(ci)}
+b.appendChild(a);L.appendChild(b)})}
+$("q").oninput=draw;
+try{var t=sessionStorage.getItem("kss-tok");if(t){token=t;enter()}}catch(x){}
+})();
+</script>
+</body>
+</html>
